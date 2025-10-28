@@ -1,0 +1,46 @@
+
+---
+
+### `.gitignore` (basic version)
+```gitignore
+# Node
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Hardhat
+artifacts
+cache
+typechain
+coverage
+coverage.json
+
+# Env / Secrets
+.env
+
+# OS
+.DS_Store
+
+---
+
+### `.gitignore` (basic version)
+```gitignore
+# Node
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Hardhat
+artifacts
+cache
+typechain
+coverage
+coverage.json
+
+# Env / Secrets
+.env
+
+# OS
+.DS_Store
