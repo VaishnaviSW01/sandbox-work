@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFT Rent – Rent, List, Earn</title>
+
+  <!-- Tailwind CSS (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#10b981',   // emerald-500 → main brand
+            accent : '#059669',   // emerald-600 → hover / deeper
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://rsms.me/inter/inter.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2.5 group">
+          <div class="p-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900 group-hover:bg-emerald-200 dark:group-hover:bg-emerald-800 transition">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <span class="font-bold text-xl tracking-tight text-emerald-700 dark:text-emerald-300">NFT Rent</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#features" class="text-gray-700 dark:text-gray-200 hover:text-primary font-medium transition">Features</a>
+          <a href="#how-it-works" class="text-gray-700 dark:text-gray-200 hover:text-primary font-medium transition">How it works</a>
+          <a href="#connect" class="text-primary font-semibold hover:text-accent transition">Connect Wallet</a>
+        </nav>
+
+        <!-- Right Side -->
+        <div class="flex items-center space-x-3">
+          <!-- Dark Mode Toggle -->
+          <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition hidden sm:block">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path id="sun" class="hidden dark:inline" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 3v1m0 16v1m8.485-12.879l-.707.707M5.636 18.364l-.707.707m13.95-13.95l-.707-.707M5.636 5.636l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"/>
+              <path id="moon" class="inline dark:hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 md:hidden">
+            <svg id="menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+      <nav class="px-4 py-3 space-y-2">
+        <a href="#features" class="block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-emerald-50 dark:hover:bg-emerald-900">Features</a>
+        <a href="#how-it-works" class="block px-3 py-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-emerald-50 dark:hover:bg-emerald-900">How it works</a>
+        <a href="#connect" class="block px-3 py-2 rounded-md text-primary font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-800">Connect Wallet</a>
+        <div class="pt-2 border-t border-gray-200 dark:border-gray-700 mt-3">
+          <button id="theme-toggle-mobile" class="flex items-center w-full px-3 py-2 text-sm text-gray-600 dark:text-gray-300">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path id="sun-mobile" class="hidden dark:inline" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 3v1m0 16v1m8.485-12.879l-.707.707M5.636 18.364l-.707.707m13.95-13.95l-.707-.707M5.636 5.636l-.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"/>
+              <path id="moon-mobile" class="inline dark:hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+            Toggle Dark Mode
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-emerald-50 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 text-center">
+      <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white mb-6">
+        Rent <span class="text-primary">NFTs</span> – Earn <span class="text-accent">Passive Income</span>
+      </h1>
+      <p class="max-w-2xl mx-auto text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-10">
+        List your NFTs for rent, let others use them, and collect royalties automatically.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#connect"
+           class="inline-flex items-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-accent shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          Connect Wallet
+        </a>
+        <a href="#features"
+           class="inline-flex items-center px-6 py-3 border border-emerald-200 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 font-medium rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-900 transition">
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <!-- Wave -->
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" class="fill-white dark:fill-gray-900"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES ==================== -->
+  <section id="features" class="py-20 bg-white dark:bg-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-700 dark:text-emerald-300">Why Choose NFT Rent?</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="text-center p-6 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 hover:shadow-lg transition group">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 dark:bg-emerald-800 flex items-center justify-center group-hover:scale-110 transition">
+            <svg class="w-9 h-9 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-emerald-700 dark:text-emerald-300">Instant Rentals</h3>
+          <p class="text-gray-600 dark:text-gray-400">Rent any NFT in seconds with a single transaction.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="text-center p-6 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 hover:shadow-lg transition group">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 dark:bg-emerald-800 flex items-center justify-center group-hover:scale-110 transition">
+            <svg class="w-9 h-9 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13c-1.168-.777-2.754-1.254-4.5-1.254s-3.332-.477-4.5-1.253"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-emerald-700 dark:text-emerald-300">Earn Royalties</h3>
+          <p class="text-gray-600 dark:text-gray-400">List your NFT once and earn passive income on every rental.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="text-center p-6 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 hover:shadow-lg transition group">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 dark:bg-emerald-800 flex items-center justify-center group-hover:scale-110 transition">
+            <svg class="w-9 h-9 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2 text-emerald-700 dark:text-emerald-300">Secure & Trustless</h3>
+          <p class="text-gray-600 dark:text-gray-400">Smart-contract escrow guarantees return of the NFT.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONNECT WALLET – BOLD CTA ==================== -->
+  <section id="connect" class="py-24 bg-gradient-to-br from-primary via-primary/90 to-accent relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/20"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">
+        Ready to <span class="text-white">Start Earning</span>?
+      </h2>
+      <p class="max-w-2xl mx-auto text-lg md:text-xl text-gray-100 mb-10">
+        Connect your wallet and unlock the NFT rental economy — list, rent, and earn in seconds.
+      </p>
+
+      <!-- Wallet Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+        <!-- MetaMask Button -->
+        <button id="connect-metamask"
+                class="group flex items-center justify-center px-6 py-4 bg-white text-emerald-700 font-semibold rounded-xl shadow-lg hover:shadow-2xl transform hover:-translate-y-1 transition">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" alt="MetaMask" class="w-6 h-6 mr-3">
+          Connect with MetaMask
+          <span class="ml-2 group-hover:translate-x-1 transition">(Best)</span>
+        </button>
+
+        <!-- WalletConnect Button -->
+        <button id="connect-walletconnect"
+                class="flex items-center justify-center px-6 py-4 bg-white/10 backdrop-blur border border-white/30 text-white font-medium rounded-xl hover:bg-white/20 transition">
+          <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+          WalletConnect
+        </button>
+      </div>
+
+      <!-- Pulse -->
+      <div class="flex justify-center">
+        <div class="animate-pulse-slow">
+          <div class="w-32 h-32 bg-white/30 rounded-full blur-xl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave -->
+    <div class="absolute bottom-0 left-0 right-0 rotate-180">
+      <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" class="fill-gray-900"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-8">
+      <div>
+        <h4 class="font-bold text-emerald-400 mb-4">NFT Rent</h4>
+        <p class="text-sm">The decentralized rental platform for NFTs.</p>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-emerald-400 transition">Docs</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition">FAQ</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition">Terms</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3">Community</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-emerald-400 transition">Discord</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition">Twitter</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition">GitHub</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold text-white mb-3">Subscribe</h4>
+        <form class="flex flex-col sm:flex-row gap-2">
+          <input type="email" placeholder="you@example.com"
+                 class="px-3 py-2 rounded bg-gray-800 text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <button type="submit"
+                  class="px-4 py-2 bg-primary text-white rounded hover:bg-accent transition">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center text-xs text-gray-500">
+      © <span id="year"></span> NFT Rent. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script type="module" src="/src/main.tsx"></script>
+
+  <script>
+    // Dark Mode
+    const toggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.classList.add('dark');
+    }
+    toggle?.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+    });
+    document.getElementById('theme-toggle-mobile')?.addEventListener('click', () => toggle.click());
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOpen = document.getElementById('menu-open');
+    const menuClose = document.getElementById('menu-close');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuOpen.classList.toggle('hidden');
+      menuClose.classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpen.classList.remove('hidden');
+        menuClose.classList.add('hidden');
+      });
+    });
+
+    // Header Shadow
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      header.classList.toggle('shadow-md', window.scrollY > 10);
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Toast
+    function showToast(message, isError = false) {
+      const toast = document.createElement('div');
+      toast.textContent = message;
+      toast.className = `fixed bottom-4 right-4 px-6 py-3 rounded-lg text-white font-medium shadow-lg z-50 transition-opacity ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    // MetaMask
+    document.getElementById('connect-metamask').addEventListener('click', async () => {
+      if (typeof window.ethereum !== 'undefined' && window.ethereum.isMetaMask) {
+        try {
+          const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+          showToast(`Connected: ${accounts[0].slice(0,6)}...${accounts[0].slice(-4)}`);
+        } catch (err) {
+          showToast('Connection rejected', true);
+        }
+      } else {
+        window.open('https://metamask.io/download/', '_blank');
+        showToast('MetaMask not found – opening download');
+      }
+    });
+
+    // WalletConnect
+    document.getElementById('connect-walletconnect').addEventListener('click', () => {
+      window.open('https://walletconnect.com/', '_blank');
+      showToast('Opening WalletConnect...');
+    });
+  </script>
+</body>
+</html>
